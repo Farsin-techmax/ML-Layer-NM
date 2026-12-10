@@ -71,3 +71,9 @@ production_models/
 .vibe-wise/
 # these hold customer Vehicle_Keys with visit dates -- never commit (the repo is public)
 q1_due_rule_experiment/*.json
+
+illn/
+legacy_run/
+
+# Assistant: the credentials template IS tracked (the real assistant/.env stays ignored by .env above)
+!assistant/.env.example
