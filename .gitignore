@@ -77,3 +77,5 @@ legacy_run/
 
 # Assistant: the credentials template IS tracked (the real assistant/.env stays ignored by .env above)
 !assistant/.env.example
+# Assistant build outputs hold VINs -- never commit them
+assistant/build/out/
