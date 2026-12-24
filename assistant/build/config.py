@@ -37,3 +37,16 @@ def production_model_dir(milestone):
 
 def production_test_set(milestone, quarter):
     return os.path.join("test_sets", f"test_{milestone}k_{quarter}_2026_cand.csv")
+
+
+# --- D' tree family (+-45-day lists, experiment, not promoted) -------------------------------------
+DPRIME_SEEDS = [42, 7, 123]
+TRAINED_THROUGH = "2025-12-31"   # both families train on cohorts up to 2025 Q4
+
+
+def dprime_model_dir(milestone, seed):
+    return os.path.join("models", f"{milestone}k_dprime_v2_pad45_tree_s{seed}")
+
+
+def dprime_test_set(milestone, quarter):
+    return os.path.join("test_sets", f"test_{milestone}k_{quarter}_2026_dprime_v2_pad45.csv")
