@@ -12,10 +12,22 @@ QUARTERS = ["Q1", "Q2", "Q3"]           # 2026 only -- the assistant's scope
 # Build outputs that hold VINs. Git-ignored; never commit anything from here (the repo is public).
 OUT_DIR = os.path.join("assistant", "build", "out")
 
+# Database credentials (git-ignored; template in assistant/.env.example).
+ENV_FILE = os.path.join("assistant", ".env")
+
 
 def quarter_code(quarter):
     """'Q1' -> '2026Q1', the format the database stores (serve_quarter domain)."""
     return f"2026{quarter}"
+
+
+# --- raw service history ----------------------------------------------------------------------------
+# Base history ends 2026-06-29; the Q3 file holds Jul-Sep 2026 visits only (used for Q3 outcomes).
+SERVICE_HISTORY_FILES = [
+    {"path": os.path.join("data", "Service_History_Q2-2026.csv"), "first": None,         "last": "2026-06-29"},
+    {"path": os.path.join("Q3", "Service_History_Q3-2026.csv"),   "first": "2026-07-01", "last": "2026-09-30"},
+]
+RAW_ENCODING = "ISO-8859-1"   # how every raw extract in this repo is read
 
 
 # --- production NN family -------------------------------------------------------------------------
